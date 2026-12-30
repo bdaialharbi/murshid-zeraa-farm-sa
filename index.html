@@ -1,0 +1,1235 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#174c35">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="مرشد الزراعي | الموسوعة الزراعية السعودية">
+<meta property="og:description" content="دليل معرفي وتطبيقي للمحاصيل والتربة والري وإدارة المزرعة في المملكة العربية السعودية.">
+<meta name="description" content="مرشد الزراعي: موسوعة وأدوات إرشادية وتطبيقية للزراعة في المملكة العربية السعودية">
+<title>مرشد الزراعي | الموسوعة الزراعية السعودية — الإصدار 5.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#154731;--g2:#236c48;--g3:#e9f4ec;--bg:#f5f7f3;--surface:#ffffff;--surface-2:#f9fbf8;
+  --ink:#1b2c22;--muted:#5c6e63;--line:#dce6dd;--gold:#c18a32;--gold-bg:#fff8e8;--gold-line:#eddab0;
+  --danger:#b83b3b;--danger-bg:#fdf0f0;--shadow:0 8px 24px rgba(19,61,39,.07);--radius:16px;
+}
+[data-theme="dark"]{
+  --g:#5ec28f;--g2:#74d4a3;--g3:#1a3326;--bg:#0f1713;--surface:#16221c;--surface-2:#1c2b23;
+  --ink:#e6efe9;--muted:#9fb2a6;--line:#293d32;--gold:#e0a749;--gold-bg:#292112;--gold-line:#4e3d1c;
+  --danger:#f07575;--danger-bg:#331919;--shadow:0 10px 28px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,Arial,sans-serif;line-height:1.8;transition:background .2s,color .2s}
+a{color:var(--g2)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+
+/* Header & Hero */
+header{background:linear-gradient(135deg,#0f3524 0%,#1d5d3f 55%,#27754f 100%);color:#fff;padding:18px 0 38px;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand-wrap{display:flex;align-items:center;gap:10px}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.2px}
+.ver{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.top-actions{display:flex;align-items:center;gap:10px}
+.tag{font-size:12px;color:#dcebe0}
+.theme-btn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:6px 12px;font-size:12px;font-weight:700;transition:.15s}
+.theme-btn:hover{background:rgba(255,255,255,.24)}
+
+.hero{padding:26px 0 6px}
+.hero h1{font-size:clamp(28px,4.8vw,44px);line-height:1.3;margin:0 0 8px;font-weight:800}
+.hero p{margin:0 0 20px;color:#e3efe6;max-width:740px;font-size:15px}
+.search{display:flex;gap:8px;background:var(--surface);border-radius:14px;padding:6px;max-width:700px;box-shadow:0 10px 28px rgba(0,0,0,.15)}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:10px 12px;color:var(--ink);background:transparent}
+.search button,.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--g2);color:#fff;font-weight:700;transition:.15s}
+.search button{background:var(--gold);color:#fff}
+.search button:hover,.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-outline{border:1px solid var(--line);background:var(--surface);color:var(--g);border-radius:10px;padding:9px 14px;font-weight:700;transition:.15s}
+.btn-outline:hover{background:var(--g3)}
+.btn-danger{border:1px solid var(--danger);background:var(--danger-bg);color:var(--danger);border-radius:10px;padding:8px 13px;font-weight:700}
+
+.search-results{display:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;max-width:700px;box-shadow:var(--shadow)}
+.search-results.active{display:block}
+.search-results a{display:block;padding:8px 6px;border-bottom:1px solid var(--line);text-decoration:none;border-radius:8px}
+.search-results a:hover{background:var(--g3)}
+.search-results a:last-child{border-bottom:0}
+.search-results small{display:block;color:var(--muted)}
+
+/* Sticky Nav */
+nav{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.navinner{display:flex;gap:6px;overflow-x:auto;padding:9px 0;scrollbar-width:thin}
+.navinner a{white-space:nowrap;text-decoration:none;color:var(--g);font-size:13px;font-weight:700;padding:7px 12px;border-radius:9px;transition:.15s}
+.navinner a:hover,.navinner a.active{background:var(--g3)}
+
+/* Layout & Sections */
+main{padding-bottom:36px}
+.section-title{margin:30px 0 14px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.section-title h2{margin:0;font-size:22px;font-weight:800}
+.section-title p{margin:2px 0 0;color:var(--muted);font-size:13px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.stat b{display:block;color:var(--g);font-size:22px;font-weight:800}
+.stat span{font-size:12px;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-height:158px;cursor:pointer;text-align:right;box-shadow:var(--shadow);transition:.18s;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.card:hover{transform:translateY(-3px);border-color:var(--g2)}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start}
+.emoji{font-size:28px;line-height:1}
+.fav-tag{font-size:11px;background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-line);padding:2px 7px;border-radius:999px;font-weight:700}
+.card h3{margin:8px 0 4px;font-size:16px;font-weight:700}
+.card p{margin:0;color:var(--muted);font-size:13px}
+.open{color:var(--g2);font-weight:700;font-size:12px;display:inline-block;margin-top:10px}
+
+.panel,.detail{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0;box-shadow:var(--shadow)}
+.detail{display:none}
+.detail.active{display:block;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.detailhead{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:14px;flex-wrap:wrap}
+.detail h2{margin:0;font-size:23px;font-weight:800}
+.detail h3{color:var(--g);margin:20px 0 6px;font-size:17px;font-weight:700}
+.detail p{margin:8px 0}
+.detail ul,.detail ol{padding-right:22px;margin:8px 0}
+.detail-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0;font-size:12px;color:var(--muted)}
+.detail-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.back{border:0;border-radius:10px;padding:8px 13px;background:var(--g3);color:var(--g);font-weight:700}
+.back:hover{filter:brightness(.96)}
+
+.notice{background:var(--gold-bg);border:1px solid var(--gold-line);border-radius:14px;padding:14px;margin:18px 0;color:var(--ink);font-size:13px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.tool h3{margin:0 0 6px;color:var(--g);font-size:17px;font-weight:700}
+.field{display:grid;gap:5px;margin:10px 0}
+.field label{font-size:13px;font-weight:700}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--surface-2);color:var(--ink)}
+.result{background:var(--g3);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px;color:var(--g);font-weight:700;min-height:44px;font-size:14px}
+.hint{font-size:12px;color:var(--muted);margin:6px 0 0}
+
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{background:var(--surface-2);color:var(--g);font-weight:700}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.badge-green{background:var(--g3);color:var(--g)}
+.badge-gold{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-line)}
+.badge-red{background:var(--danger-bg);color:var(--danger)}
+
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.pill{border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:6px 12px;font-size:12px;color:var(--g);font-weight:600;transition:.15s}
+.pill:hover{background:var(--g3)}
+.pill.active{background:var(--g);color:#fff;border-color:var(--g)}
+
+.empty{text-align:center;color:var(--muted);padding:24px;display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.crop-name{border:0;background:transparent;color:var(--g2);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:0;text-align:right}
+.card:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toolbar select,.toolbar input{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--surface-2);color:var(--ink)}
+.mini{font-size:12px;color:var(--muted)}
+.actionrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.crop-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.crop-card-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:400;color:var(--ink)}
+.crop-card-item b{display:block;color:var(--g);font-size:12px;margin-bottom:3px}
+.note-card{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.note-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.cal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.cal-box{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.cal-box b{display:block;color:var(--g);font-size:13px;margin-bottom:4px}
+.cal-box p{margin:0;font-size:13px}
+
+/* Analytics & Lab Guide */
+.chart-bars{display:grid;gap:8px;margin:12px 0}
+.bar-row{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:10px;font-size:12px}
+.bar-track{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:var(--g2);border-radius:999px;transition:width .3s ease}
+.lab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.lab-card{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.lab-card b{display:block;color:var(--g);font-size:13px;margin-bottom:4px}
+.lab-card p{margin:0;font-size:12px;color:var(--muted)}
+
+.top-btn{position:fixed;bottom:20px;left:20px;background:var(--g);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font-size:18px;box-shadow:0 6px 18px rgba(0,0,0,.2);display:none;align-items:center;justify-content:center;z-index:30}
+.top-btn.show{display:flex}
+
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px;border-top:1px solid var(--line);background:var(--surface)}
+
+@media print{nav,.search,.back,.btn,.btn-outline,.btn-danger,.pills,.toolbar,.theme-btn,.top-btn,footer{display:none!important}body{background:#fff;color:#000}.panel,.tool,.detail{box-shadow:none;break-inside:avoid}}
+@media(max-width:860px){.cal-grid,.three,.lab-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}.tools,.two,.crop-card-grid,.cal-grid,.three,.lab-grid{grid-template-columns:1fr}}
+@media(max-width:460px){.grid{gap:9px}.card{padding:13px;min-height:145px}.card h3{font-size:14px}.card p{font-size:12px}.wrap{padding:0 12px}.detail,.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div class="brand-wrap">
+    <div class="brand">🌱 مرشد الزراعي</div>
+    <span class="ver">الإصدار 5.0</span>
+   </div>
+   <div class="top-actions">
+    <div class="tag">الموسوعة الزراعية السعودية</div>
+    <button type="button" class="theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="تبديل المظهر">🌙 الوضع الداكن</button>
+   </div>
+  </div>
+  <div class="hero">
+   <h1>ازرع بعلم، واحصد بثقة</h1>
+   <p>دليل معرفي وتطبيقي للمحاصيل والتربة والري والتغذية النباتية والفحص الميداني ومقارنة المحاصيل وإدارة المزرعة في المملكة العربية السعودية.</p>
+   <div class="search">
+    <input id="q" type="search" aria-label="البحث في الموسوعة الزراعية" placeholder="ابحث عن محصول، ملوحة، تسميد، ري، مرض، أو شهر...">
+    <button type="button" onclick="filterCards()">بحث</button>
+   </div>
+   <div class="search-results" id="searchResults" role="status" aria-live="polite"></div>
+  </div>
+ </div>
+</header>
+
+<nav aria-label="التنقل الرئيسي">
+ <div class="wrap navinner">
+  <a href="#sections">الأقسام</a>
+  <a href="#tools">الحاسبات (8)</a>
+  <a href="#triage">الفحص الميداني</a>
+  <a href="#calendar">التقويم المناخي</a>
+  <a href="#cropguide">دليل ومقارنة المحاصيل</a>
+  <a href="#farmnotes">سجل وإحصاءات المزرعة</a>
+  <a href="#references">المراجع</a>
+  <a href="#" onclick="window.print();return false">🖨️ طباعة</a>
+ </div>
+</nav>
+
+<main class="wrap">
+<section class="stats" aria-label="إحصائيات الموسوعة">
+ <div class="stat"><b>12</b><span>مجالاً إرشادياً</span></div>
+ <div class="stat"><b>8</b><span>حاسبات زراعية</span></div>
+ <div class="stat"><b>14</b><span>بطاقة محصول ومقارنة</span></div>
+ <div class="stat"><b>6</b><span>نطاقات مناخية سعودية</span></div>
+</section>
+
+<section id="sections">
+ <div class="section-title">
+  <div>
+   <h2>استكشف الموسوعة الزراعية</h2>
+   <p>اختر القسم لعرض الشرح والممارسات الإرشادية ونقاط المتابعة.</p>
+  </div>
+  <div class="pills" style="margin:0">
+   <button type="button" class="pill active" id="filterAllSec" onclick="setSectionFilter('all')">كل الأقسام</button>
+   <button type="button" class="pill" id="filterFavSec" onclick="setSectionFilter('fav')">★ المفضلة (<span id="favCount">0</span>)</button>
+  </div>
+ </div>
+ <div class="grid" id="grid"></div>
+ <div class="empty" id="empty">لا توجد أقسام مطابقة.</div>
+</section>
+
+<section class="detail" id="detail" aria-live="polite">
+ <div class="detailhead">
+  <h2 id="title"></h2>
+  <div class="toolbar">
+   <button type="button" class="btn-outline" id="favToggleBtn" onclick="toggleCurrentFav()">☆ حفظ في المفضلة</button>
+   <button type="button" class="back" onclick="goHome()">← كل الأقسام</button>
+  </div>
+ </div>
+ <div class="detail-meta" id="detailMeta"></div>
+ <div id="body"></div>
+ <div class="detail-nav" id="detailNav"></div>
+</section>
+
+<section id="tools">
+ <div class="section-title">
+  <div>
+   <h2>🧮 أدوات وحاسبات زراعية (8 أدوات)</h2>
+   <p>حسابات تقديرية تعليمية؛ لا تستبدل القياس الحقلي أو توصية المهندس الزراعي.</p>
+  </div>
+ </div>
+ <div class="tools">
+  <div class="tool">
+   <h3>💧 تقدير كمية مياه الري</h3>
+   <p class="hint">تقدير حجم الماء من عمق الري والمساحة والكفاءة.</p>
+   <div class="field"><label for="area">المساحة (متر مربع)</label><input id="area" type="number" min="0" step="any" placeholder="مثال: 1000"></div>
+   <div class="field"><label for="depth">عمق الماء المطلوب (ملليمتر)</label><input id="depth" type="number" min="0" step="any" placeholder="مثال: 5"></div>
+   <div class="field"><label for="eff">كفاءة نظام الري (%)</label><input id="eff" type="number" min="1" max="100" value="85"></div>
+   <div class="actionrow">
+    <button type="button" class="btn" onclick="calcWater()">احسب كمية المياه</button>
+    <button type="button" class="btn-outline" onclick="saveCalcToNote('ري','تقدير مياه الري','waterResult')">حفظ في السجل</button>
+   </div>
+   <div class="result" id="waterResult" aria-live="polite">أدخل القيم لعرض التقدير.</div>
+   <p class="hint">كل 1 ملم ماء على 1 م² يساوي 1 لتر تقريباً.</p>
+  </div>
+
+  <div class="tool">
+   <h3>🚿 تدفق وزمن شبكة التنقيط</h3>
+   <p class="hint">حساب التدفق الإجمالي للشبكة والزمن التقديري لضخ كمية ماء مستهدفة.</p>
+   <div class="two">
+    <div class="field"><label for="dripCount">عدد النقاطات</label><input id="dripCount" type="number" min="1" step="1" placeholder="مثال: 500"></div>
+    <div class="field"><label for="dripRate">تصريف النقاط (لتر/ساعة)</label><input id="dripRate" type="number" min="0.1" step="any" placeholder="مثال: 4"></div>
+   </div>
+   <div class="field"><label for="targetM3">كمية الماء المستهدفة (م³) — اختياري</label><input id="targetM3" type="number" min="0" step="any" placeholder="مثال: 6"></div>
+   <div class="actionrow">
+    <button type="button" class="btn" onclick="calcDrip()">احسب التدفق والزمن</button>
+    <button type="button" class="btn-outline" onclick="saveCalcToNote('ري','حساب شبكة التنقيط','dripResult')">حفظ في السجل</button>
+   </div>
+   <div class="result" id="dripResult" aria-live="polite">أدخل عدد النقاطات وتصريف النقاط.</div>
+   <p class="hint">يعتمد الزمن الفعلي على انتظام الضغط وعدم وجود انسداد في الخطوط.</p>
+  </div>
+
+  <div class="tool">
+   <h3>🧪 حاسبة وزن السماد من النسبة (N-P-K)</h3>
+   <p class="hint">احسب كمية السماد التجاري المطلوبة لتوفير كمية صافية موصى بها من العنصر.</p>
+   <div class="two">
+    <div class="field"><label for="fertTargetKg">الكمية الصافية المطلوبة من العنصر (كجم)</label><input id="fertTargetKg" type="number" min="0.01" step="any" placeholder="مثال: 10"></div>
+    <div class="field"><label for="fertPct">نسبة العنصر في السماد (%)</label><input id="fertPct" type="number" min="0.1" max="100" step="any" placeholder="مثال: 46 لليوريا أو 20 للمتعادل"></div>
+   </div>
+   <div class="actionrow">
+    <button type="button" class="btn" onclick="calcFertilizer()">احسب وزن السماد</button>
+    <button type="button" class="btn-outline" onclick="saveCalcToNote('تسميد','حساب وزن السماد','fertResult')">حفظ في السجل</button>
+   </div>
+   <div class="result" id="fertResult" aria-live="polite">أدخل الكمية الصافية ونسبة العنصر على العبوة.</div>
+   <p class="hint">تأكد من التوصية المخبرية وتوافق الأسمدة قبل الخلط والذوبان.</p>
+  </div>
+
+  <div class="tool">
+   <h3>🧂 محول الملوحة (EC و TDS)</h3>
+   <p class="hint">تحويل استرشادي بين وحدات التوصيل الكهربائي والأملاح الذائبة الكلية لمياه الري.</p>
+   <div class="two">
+    <div class="field"><label for="ecVal">القيمة المقاسة</label><input id="ecVal" type="number" min="0" step="any" placeholder="مثال: 2.5"></div>
+    <div class="field"><label for="ecUnit">الوحدة</label>
+     <select id="ecUnit">
+      <option value="dsm">dS/m (أو mS/cm)</option>
+      <option value="uscm">µS/cm (ميكروسيمنز/سم)</option>
+      <option value="ppm">ppm / mg/L (تقريبي بمعامل 640)</option>
+     </select>
+    </div>
+   </div>
+   <button type="button" class="btn" onclick="calcSalinity()">حوّل وقارن</button>
+   <div class="result" id="salinityResult" aria-live="polite">أدخل قراءة الملوحة لعرض التحويل.</div>
+   <p class="hint">معامل 640 تقريبي وقد يختلف باختلاف نوع الأملاح (500–800). التحليل المخبري هو المرجع.</p>
+  </div>
+
+  <div class="tool">
+   <h3>🌿 تحويل مساحة الحقل</h3>
+   <p class="hint">تحويلات مساحية شائعة لتسهيل تسجيل بيانات المزرعة.</p>
+   <div class="field"><label for="sqm">المساحة بالمتر المربع</label><input id="sqm" type="number" min="0" step="any" placeholder="مثال: 2500"></div>
+   <button type="button" class="btn" onclick="calcArea()">حوّل المساحة</button>
+   <div class="result" id="areaResult" aria-live="polite">أدخل المساحة.</div>
+   <p class="hint">الهكتار = 10,000 م²، الدونم المتري = 1,000 م²، الفدان ≈ 4,200.8 م².</p>
+  </div>
+
+  <div class="tool">
+   <h3>⚗️ حاسبة تركيز محلول مخفف</h3>
+   <p class="hint">تطبيق رياضي عام لتحضير محلول غير خطر وفق تعليمات المختبر أو ملصق منتج مسموح.</p>
+   <div class="field"><label for="c1">التركيز الأصلي (C1)</label><input id="c1" type="number" min="0" step="any" placeholder="مثال: 100"></div>
+   <div class="two">
+    <div class="field"><label for="v2">الحجم النهائي (لتر V2)</label><input id="v2" type="number" min="0" step="any" placeholder="مثال: 20"></div>
+    <div class="field"><label for="c2">التركيز النهائي (C2)</label><input id="c2" type="number" min="0" step="any" placeholder="مثال: 5"></div>
+   </div>
+   <button type="button" class="btn" onclick="calcDilution()">احسب العلاقة</button>
+   <div class="result" id="dilutionResult" aria-live="polite">أدخل القيم.</div>
+   <p class="hint">المعادلة C1×V1=C2×V2. لا تستخدمها لتجاوز ملصق منتج أو خلط مواد غير متوافقة.</p>
+  </div>
+
+  <div class="tool">
+   <h3>📐 تقدير عدد النباتات</h3>
+   <p class="hint">تقدير نظري حسب المسافات مع إمكانية خصم نسبة للممرات والحواف.</p>
+   <div class="two">
+    <div class="field"><label for="plot">مساحة الأرض (م²)</label><input id="plot" type="number" min="0" step="any" placeholder="مثال: 500"></div>
+    <div class="field"><label for="marginPct">نسبة الممرات والخدمة (%)</label><input id="marginPct" type="number" min="0" max="50" value="10"></div>
+   </div>
+   <div class="two">
+    <div class="field"><label for="rowspace">المسافة بين الخطوط (م)</label><input id="rowspace" type="number" min="0" step="any" placeholder="مثال: 1"></div>
+    <div class="field"><label for="plantspace">المسافة بين النباتات (م)</label><input id="plantspace" type="number" min="0" step="any" placeholder="مثال: 0.5"></div>
+   </div>
+   <button type="button" class="btn" onclick="calcPlants()">احسب العدد التقريبي</button>
+   <div class="result" id="plantsResult" aria-live="polite">أدخل القيم.</div>
+  </div>
+
+  <div class="tool">
+   <h3>📊 حاسبة إنتاجية المحصول</h3>
+   <p class="hint">تحويل كمية الحصاد والمساحة إلى إنتاجية قابلة للمقارنة بين القطع والمواسم.</p>
+   <div class="two">
+    <div class="field"><label for="harvestWeight">كمية المحصول المحصودة (كجم)</label><input id="harvestWeight" type="number" min="0" step="any" placeholder="مثال: 1250"></div>
+    <div class="field"><label for="harvestArea">المساحة المحصودة (م²)</label><input id="harvestArea" type="number" min="0" step="any" placeholder="مثال: 2500"></div>
+   </div>
+   <div class="actionrow">
+    <button type="button" class="btn" onclick="calcYield()">احسب الإنتاجية</button>
+    <button type="button" class="btn-outline" onclick="saveCalcToNote('حصاد','حساب إنتاجية المحصول','yieldResult')">حفظ في السجل</button>
+   </div>
+   <div class="result" id="yieldResult" aria-live="polite">أدخل كمية الحصاد والمساحة.</div>
+   <p class="hint">النتيجة حسابية فقط؛ قارن المحاصيل مع مراعاة الصنف والجودة والموسم.</p>
+  </div>
+ </div>
+</section>
+
+<section id="triage">
+ <div class="section-title">
+  <div>
+   <h2>🔍 الفحص الميداني ودليل قراءة التحاليل</h2>
+   <p>جهّز ملخصاً منظماً لإرساله للمهندس الزراعي أو المختبر، وراجع المؤشرات المخبرية الأساسية.</p>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="three">
+   <div class="field"><label for="trCrop">المحصول / القطعة</label><input id="trCrop" placeholder="مثال: طماطم - بيت 2"></div>
+   <div class="field"><label for="trPart">الجزء المتأثر أساساً</label>
+    <select id="trPart">
+     <option value="الأوراق">الأوراق (اصفرار، تبقع، التفاف، احتراق حواف)</option>
+     <option value="الجذور">الجذور ومنطقة التاج (تعفن، تدرن، ضعف نمو)</option>
+     <option value="الساق">الساق والأفرع (تقرح، ذبول وعائي، ثقوب)</option>
+     <option value="الأزهار والثمار">الأزهار والثمار (تساقط، عفن طرف زهري، لسعات)</option>
+     <option value="كامل النبات">كامل النبات (تقزم أو ذبول عام)</option>
+    </select>
+   </div>
+   <div class="field"><label for="trPattern">نمط الانتشار في الحقل</label>
+    <select id="trPattern">
+     <option value="نباتات متفرقة">نباتات متفرقة عشوائياً</option>
+     <option value="بؤر أو بقع محددة">بؤر أو بقع محددة تتسع تدريجياً</option>
+     <option value="على طول خط ري">على طول خط ري محدد أو نهايات الخطوط</option>
+     <option value="شامل ومتجانس">شامل ومتجانس في معظم القطعة</option>
+    </select>
+   </div>
+  </div>
+  <div class="two">
+   <div class="field"><label for="trIrrigation">حالة الرطوبة والري</label>
+    <select id="trIrrigation">
+     <option value="منتظم ومفحوص">الري منتظم والنقاطات مفحوصة</option>
+     <option value="جفاف أو تفاوت ضغط">اشتباه جفاف أو انسداد نقاطات / تفاوت ضغط</option>
+     <option value="تغريق أو سوء صرف">رطوبة زائدة أو تجمع مياه / سوء صرف</option>
+     <option value="غير مفحوص بعد">لم يتم فحص رطوبة التربة بعد</option>
+    </select>
+   </div>
+   <div class="field"><label for="trNotes">ملاحظات إضافية (طقس، تسميد حديث، ملوحة)</label><input id="trNotes" placeholder="مثال: موجة حر منذ 3 أيام، ملوحة الماء 3.2 dS/m"></div>
+  </div>
+  <div class="actionrow">
+   <button type="button" class="btn" onclick="buildTriageReport()">توليد ملخص الفحص</button>
+   <button type="button" class="btn-outline" id="copyTriageBtn" onclick="copyTriageReport()">📋 نسخ التقرير للمختص</button>
+   <button type="button" class="btn-outline" onclick="saveTriageToNotes()">💾 حفظ في سجل المزرعة</button>
+  </div>
+  <div class="result" id="triageResult" aria-live="polite">اختر المعطيات واضغط لتوليد ملخص منظم للفحص الميداني.</div>
+
+  <h3 style="margin:20px 0 6px;color:var(--g);font-size:16px">🔬 دليل مرجعي سريع لمؤشرات المختبر (التربة والمياه)</h3>
+  <div class="lab-grid">
+   <div class="lab-card"><b>pH (الحموضة/القلوية)</b><p>تميل معظم الترب السعودية للقلوية (7.5–8.4)، مما قد يقلل تيسر الحديد والفوسفور والزنك.</p></div>
+   <div class="lab-card"><b>ECw (ملوحة ماء الري)</b><p>يقاس بـ dS/m. تحت 0.7 منخفض غالباً، 0.7–3 متوسط، وفوق 3 يتطلب حذراً وصرفاً ومحاصيل متحملة.</p></div>
+   <div class="lab-card"><b>ECe (ملوحة التربة)</b><p>يقاس من مستخلص العجينة المشبعة؛ تختلف حساسية المحاصيل له، وتراكمه قرب النقاطات يستدعي فحصاً.</p></div>
+   <div class="lab-card"><b>SAR (امتزاز الصوديوم)</b><p>يشير إلى خطر الصودية وتدهور نفاذية التربة عند ارتفاعه مقارنة بملوحة الماء ونوع الطين.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="calendar">
+ <div class="section-title">
+  <div>
+   <h2>🗓️ التقويم الزراعي السعودي التفاعلي</h2>
+   <p>إرشادات موسمية مكيّفة بحسب النطاق الجغرافي في المملكة. الموعد الدقيق يتغير حسب الارتفاع والطقس المحلي والصنف.</p>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="toolbar">
+   <label for="regionSelect" class="mini">النطاق الجغرافي:</label>
+   <select id="regionSelect" aria-label="اختر المنطقة الجغرافية">
+    <option value="عام">إرشادات عامة للمملكة</option>
+    <option value="الوسطى">المنطقة الوسطى (الرياض، القصيم، سدير)</option>
+    <option value="الغربية">المنطقة الغربية (مكة، المدينة، الساحل والمرتفعات)</option>
+    <option value="الشرقية">المنطقة الشرقية (الأحساء، القطيف، الجبيل)</option>
+    <option value="الشمالية">المنطقة الشمالية (تبوك، الجوف، حائل، الحدود الشمالية)</option>
+    <option value="الجنوبية">المنطقة الجنوبية (عسير، الباحة، جازان، نجران)</option>
+   </select>
+  </div>
+  <p class="hint" id="regionNotice"></p>
+  <div class="pills" id="months"></div>
+  <div id="monthInfo"></div>
+  <div class="notice">لا تعتمد على هذا التقويم وحده لاتخاذ قرار الزراعة التجاري. راجع النشرات المحلية وتوقعات المركز الوطني للأرصاد وإرشادات فرع وزارة البيئة والمياه والزراعة في منطقتك.</div>
+ </div>
+</section>
+
+<section id="cropguide">
+ <div class="section-title">
+  <div>
+   <h2>🌾 دليل ومقارنة المحاصيل (14 محصولاً)</h2>
+   <p>ابحث أو صفِّ حسب التصنيف والملوحة، واضغط على اسم أي محصول لعرض بطاقته أو مقارنته بمحصول آخر.</p>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="toolbar" style="justify-content:space-between;margin-bottom:10px">
+   <div class="pills" id="cropFilters" style="margin:0"></div>
+   <div class="toolbar">
+    <input id="cropSearch" type="search" placeholder="ابحث في المحاصيل..." oninput="renderCrops()">
+    <select id="salinityFilter" aria-label="تصفية حسب تحمل الملوحة" onchange="renderCrops()">
+     <option value="الكل">كل مستويات الملوحة</option>
+     <option value="متحمل">متحمل نسبياً</option>
+     <option value="متوسط">متوسط التحمل</option>
+     <option value="حساس">حساس للملوحة</option>
+    </select>
+   </div>
+  </div>
+  <div class="tablewrap">
+   <table>
+    <thead>
+     <tr><th>المحصول</th><th>التصنيف</th><th>تحمل الملوحة</th><th>اعتبارات مناخية</th><th>نقاط إدارة مهمة</th></tr>
+    </thead>
+    <tbody id="cropRows"></tbody>
+   </table>
+  </div>
+  <div id="cropDetail" class="result" aria-live="polite">اختر اسم محصول من الجدول أعلاه لعرض بطاقته التفصيلية.</div>
+
+  <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">
+   <h3 style="margin:0 0 8px;color:var(--g);font-size:16px">⚖️ مقارنة محصولين جنباً إلى جنب</h3>
+   <div class="two">
+    <div class="field"><label for="cmpCropA">المحصول الأول</label><select id="cmpCropA" onchange="renderComparison()"></select></div>
+    <div class="field"><label for="cmpCropB">المحصول الثاني</label><select id="cmpCropB" onchange="renderComparison()"></select></div>
+   </div>
+   <div id="cropCompareResult"></div>
+  </div>
+ </div>
+</section>
+
+<section id="farmnotes">
+ <div class="section-title">
+  <div>
+   <h2>📋 سجل وإحصاءات المزرعة المحلي</h2>
+   <p>دوّن العمليات اليومية (ري، تسميد، وقاية، حصاد) وتابع توزيعها على هذا الجهاز والمتصفح فقط.</p>
+  </div>
+  <div class="mini" id="notesStats"></div>
+ </div>
+ <div class="panel">
+  <div id="notesAnalytics" style="margin-bottom:14px"></div>
+  <input type="hidden" id="editIndex" value="-1">
+  <div class="three">
+   <div class="field"><label for="noteDate">التاريخ</label><input type="date" id="noteDate"></div>
+   <div class="field"><label for="noteCat">نوع العملية</label>
+    <select id="noteCat">
+     <option value="ري">💧 ري</option>
+     <option value="تسميد">🧪 تسميد</option>
+     <option value="وقاية وآفات">🐛 وقاية وآفات</option>
+     <option value="حصاد">🌾 حصاد</option>
+     <option value="صيانة">🔧 صيانة</option>
+     <option value="ملاحظة عامة">📝 ملاحظة عامة</option>
+    </select>
+   </div>
+   <div class="field"><label for="noteCrop">المحصول / القطعة</label><input id="noteCrop" placeholder="مثال: طماطم - البيت المحمي 1"></div>
+  </div>
+  <div class="field"><label for="noteText">الملاحظة أو العملية الزراعية</label><textarea id="noteText" rows="3" placeholder="سجل كمية الري أو التسميد أو نتيجة الفحص الميداني..."></textarea></div>
+  <div class="actionrow">
+   <button class="btn" type="button" id="saveNoteBtn" onclick="saveNote()">حفظ الملاحظة</button>
+   <button class="btn-outline" type="button" id="cancelEditBtn" style="display:none" onclick="cancelEdit()">إلغاء التعديل</button>
+   <button class="back" type="button" onclick="exportNotes()">تصدير JSON</button>
+   <button class="back" type="button" onclick="exportNotesCSV()">تصدير CSV</button>
+   <button class="back" type="button" onclick="document.getElementById('importNotesFile').click()">استيراد JSON</button>
+   <button class="btn-danger" type="button" onclick="clearNotes()">مسح السجل</button>
+  </div>
+  <div class="two">
+   <div class="field"><label for="notesSearch">البحث في السجل</label><input id="notesSearch" type="search" placeholder="ابحث بالتاريخ أو المحصول أو نص الملاحظة" oninput="renderNotes()"></div>
+   <div class="field"><label for="notesCatFilter">تصفية حسب العملية</label>
+    <select id="notesCatFilter" onchange="renderNotes()">
+     <option value="الكل">كل العمليات</option>
+     <option value="ري">💧 ري</option>
+     <option value="تسميد">🧪 تسميد</option>
+     <option value="وقاية وآفات">🐛 وقاية وآفات</option>
+     <option value="حصاد">🌾 حصاد</option>
+     <option value="صيانة">🔧 صيانة</option>
+     <option value="ملاحظة عامة">📝 ملاحظة عامة</option>
+    </select>
+   </div>
+  </div>
+  <input id="importNotesFile" type="file" accept="application/json,.json" hidden onchange="importNotes(event)">
+  <div id="notesList"></div>
+  <p class="hint">السجل محفوظ محلياً في المتصفح فقط (localStorage). صدّر JSON للاحتفاظ بنسخة احتياطية قابلة للاستيراد، أو CSV لفتحها في الجداول.</p>
+ </div>
+</section>
+
+<section id="references">
+ <div class="section-title">
+  <div>
+   <h2>📚 مصادر ومراجع موصى بمراجعتها</h2>
+   <p>للحصول على التوصيات الرسمية والمحدثة في المملكة العربية السعودية.</p>
+  </div>
+ </div>
+ <div class="panel">
+  <ul>
+   <li><a href="https://www.mewa.gov.sa/" target="_blank" rel="noopener">وزارة البيئة والمياه والزراعة</a> — الأنظمة والإرشادات والخدمات الزراعية والتراخيص.</li>
+   <li><a href="https://www.ncm.gov.sa/" target="_blank" rel="noopener">المركز الوطني للأرصاد</a> — التوقعات والتنبيهات المناخية وموجات الحر والبرد.</li>
+   <li><a href="https://www.fao.org/" target="_blank" rel="noopener">منظمة الأغذية والزراعة للأمم المتحدة (FAO)</a> — مراجع عامة للممارسات الزراعية وإدارة المياه.</li>
+   <li><a href="https://www.ksu.edu.sa/" target="_blank" rel="noopener">جامعة الملك سعود — كلية علوم الأغذية والزراعة</a> — الأبحاث والمواد الأكاديمية ذات الصلة.</li>
+  </ul>
+  <p class="hint">تُذكر هذه الجهات كمصادر للرجوع والتحقق؛ لا يعني ذلك أن كل نص في الموقع منقول عنها أو معتمد منها.</p>
+ </div>
+</section>
+
+<div class="notice">تنبيه عام: تختلف التوصيات باختلاف المحصول والصنف والمنطقة وتحليل التربة والمياه والظروف الجوية. المعلومات للتثقيف والإرشاد الأولي ولا تغني عن المختص. لا تستخدم مبيداً أو مادة زراعية إلا وفق التسجيل المحلي والملصق الرسمي وتعليمات السلامة وفترة ما قبل الحصاد.</div>
+</main>
+
+<button type="button" class="top-btn" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="العودة للأعلى">↑</button>
+<footer>مرشد الزراعي © <span id="year"></span> — الإصدار 5.0 — ازرع بعلم، واحصد بثقة</footer>
+
+<script>
+const sections=[
+["🌾","المحاصيل والنباتات","اختيار المحصول والصنف واحتياجات النمو",`
+<p>اختيار المحصول قرار يرتبط بالمناخ المحلي، ومصدر المياه وجودتها، وخصائص التربة، وتوفر العمالة، وإمكانات التسويق. في المملكة تتباين الظروف بين المناطق الساحلية والمرتفعات والداخل والصحارى؛ لذلك لا توجد توصية واحدة لجميع المواقع.</p>
+<h3>1. دراسة الموقع قبل اختيار المحصول</h3><ul><li>سجّل درجات الحرارة العظمى والصغرى ومواعيد موجات الحر والبرد.</li><li>تحقق من مصدر المياه واستمراريته ونتائج تحليل الملوحة والأيونات عند الزراعة التجارية.</li><li>حلل التربة لمعرفة القوام والملوحة والحموضة والعناصر المتاحة والصرف.</li><li>قيّم قرب السوق والتخزين والنقل وتكاليف المدخلات.</li></ul>
+<h3>2. اختيار الصنف والبذور</h3><p>قارن بين الأصناف من حيث ملاءمة المناخ، ومقاومة الأمراض، ومدة النمو، وجودة الثمار، واحتياجات الخدمة. استخدم بذوراً أو شتلات موثوقة ومعلومة المصدر، واحتفظ ببيانات الصنف ورقم التشغيلة وتاريخ الشراء.</p>
+<h3>3. متابعة مراحل النمو</h3><ul><li><b>الإنبات أو الشتل:</b> راقب انتظام الإنبات وثبات الشتلات ورطوبة الوسط.</li><li><b>النمو الخضري:</b> تابع تكوين الأوراق والجذور وتوازن الماء والتغذية.</li><li><b>الإزهار والعقد:</b> راقب الحرارة والرطوبة والتلقيح والإجهاد.</li><li><b>تكوين الثمار والنضج:</b> تابع جودة الثمار والآفات وفترة الحصاد المناسبة.</li></ul>
+<h3>4. بطاقة بيانات لكل محصول</h3><p>دوّن الاسم الشائع والعلمي والصنف، ومصدر الشتلات، وتاريخ الزراعة، والمسافات، ونظام الري، ونتائج التحليل، وملاحظات الآفات والإنتاج. هذه البيانات تجعل المقارنة بين المواسم أكثر فائدة.</p>
+<h3>5. أخطاء شائعة</h3><ul><li>اختيار محصول عالي الاحتياج للماء دون تقييم مصدر المياه.</li><li>الاعتماد على تجربة منطقة أخرى دون مراعاة اختلاف المناخ والتربة.</li><li>زيادة التسميد دون تحليل أو تشخيص.</li><li>إهمال السجلات وتكاليف ما بعد الحصاد.</li></ul>`],
+["🗓️","مواسم الزراعة","مواعيد الزراعة وفق المناخ والمنطقة",`
+<p>يتغير موعد الزراعة داخل المملكة بحسب المنطقة والارتفاع والظروف السنوية. قد يختلف موعد مناسب في المرتفعات عن موعده في المناطق الساحلية أو الداخلية. لذلك يعرض هذا القسم منهجية تحديد الموعد بدلاً من تقديم تاريخ موحد قد يكون مضللاً.</p>
+<h3>كيف تحدد موعد الزراعة؟</h3><ol><li>حدد المدينة أو الإحداثيات والارتفاع التقريبي.</li><li>راجع سجلات الحرارة المحلية، لا متوسطات المملكة العامة فقط.</li><li>قارن حرارة التربة والهواء بمدى تحمل المحصول في دليل الصنف.</li><li>احسب مدة النمو المتوقعة وتأكد من أن الإزهار والحصاد لا يتزامنان مع ظروف قاسية.</li><li>راجع توقعات الطقس والتنبيهات قبل الزراعة وأثناء المراحل الحساسة.</li></ol>
+<h3>اعتبارات موسمية عامة</h3><ul><li><b>الفترات المعتدلة:</b> قد تكون مناسبة لعدد من الخضروات، وفق المنطقة والمحصول.</li><li><b>فترات الحر:</b> تحتاج المحاصيل الحساسة إلى تخطيط للتظليل والتهوية والري، وقد لا يناسبها الزرع المكشوف.</li><li><b>فترات البرودة:</b> راقب الصقيع في المواقع المرتفعة والداخلية واحمِ الشتلات الحساسة وفق إرشاد محلي.</li></ul>
+<p>لا تستخدم جدولاً عاماً لتحديد مواعيد المحاصيل التجارية قبل التحقق من توصيات المنطقة والصنف.</p>`],
+["🟤","التربة والملوحة","تحليل التربة ودرجة الحموضة والملوحة",`
+<p>التربة وسط لتثبيت الجذور وتخزين الماء والعناصر وتبادل الهواء. ويُعد تحليلها قبل الزراعة ثم متابعتها دورياً أساساً لتجنب التسميد غير الضروري ومشكلات الملوحة والصرف.</p>
+<h3>المؤشرات التي تظهر في التقرير</h3><ul><li><b>القوام:</b> نسب الرمل والسلت والطين؛ يؤثر في الاحتفاظ بالماء والتهوية والصرف.</li><li><b>pH:</b> درجة الحموضة أو القلوية، وتؤثر في توفر بعض العناصر.</li><li><b>ECe:</b> التوصيل الكهربائي لمستخلص عجينة التربة المشبعة ويستخدم مؤشراً لملوحة التربة.</li><li><b>SAR:</b> نسبة امتزاز الصوديوم، وتُفسر مع الملوحة والقوام لتقييم خطر الصودية.</li><li><b>المادة العضوية:</b> ترتبط ببنية التربة وقدرتها على الاحتفاظ بالماء والعناصر.</li></ul>
+<h3>أخذ عينة ممثلة</h3><ol><li>قسّم الأرض إلى وحدات متجانسة بحسب التربة والإدارة والمظهر.</li><li>تجنب مناطق السماد المتجمع وحواف الطرق وأماكن التسرب غير الممثلة.</li><li>اتبع عمق وعدد نقاط العينة الذي يحدده المختبر للمحصول والغرض.</li><li>اخلط العينات الفرعية المتجانسة في وعاء نظيف وفق تعليمات المختبر.</li><li>دوّن الموقع والعمق والمحصول وتاريخ أخذ العينة.</li></ol>
+<h3>الملوحة وإدارتها</h3><p>تبدأ الإدارة بتحديد مصدر الأملاح وجودة مياه الري وكفاءة الصرف. لا يُنصح بالغسيل أو إضافة محسنات بصورة عشوائية؛ فقرار الاستصلاح يعتمد على تحليل التربة والماء ونفاذية التربة ووجود صرف مناسب وتوصية مختص.</p>
+<p><b>تنبيه:</b> لا تخلط بين ECe لملوحة التربة وECw لملوحة مياه الري؛ فهما قياسان مختلفان.</p>`],
+["💧","الري والمياه","طرق الري وجدولة السقي وكفاءة المياه",`
+<p>الهدف هو إيصال كمية مناسبة من الماء إلى منطقة الجذور في الوقت المناسب، مع تقليل الفاقد ومنع التغريق أو الإجهاد. يتغير الاحتياج وفق المحصول ومرحلة النمو والطقس والتربة ونظام الري.</p>
+<h3>طرق الري الشائعة</h3><ul><li><b>التنقيط:</b> يوصل الماء قرب الجذور ويمكن أن يرفع كفاءة الاستخدام عند التصميم والصيانة الجيدين.</li><li><b>الرش:</b> يوزع الماء على مساحة أوسع، وتتأثر كفاءته بالرياح والتبخر ونوع الرشاش.</li><li><b>الري السطحي:</b> يعتمد على انسياب الماء فوق سطح التربة ويتطلب تسوية وإدارة مناسبة لتقليل الفاقد.</li></ul>
+<h3>جدولة الري</h3><ol><li>حدد نوع التربة وعمق الجذور الفعال.</li><li>راقب رطوبة التربة أو استخدم حساسات مناسبة بعد معايرتها.</li><li>تابع الطقس والحرارة والرياح والإشعاع ومراحل نمو النبات.</li><li>افحص انتظام التصريف والضغط والانسداد والتسرب.</li><li>عدّل الجدول بناءً على القياسات والملاحظة، لا على التقويم وحده.</li></ol>
+<h3>جودة المياه</h3><p>قد تؤثر الملوحة والصوديوم والكلوريد والبيكربونات والعسر في النبات والتربة وشبكة الري. اطلب تحليلاً مناسباً لمصدر المياه، وفسّر النتيجة مع نوع المحصول والتربة ونظام الري.</p>
+<h3>مؤشرات متابعة</h3><ul><li>تجانس نمو النباتات في بداية الخط ووسطه ونهايته.</li><li>وجود تجمعات ماء أو جفاف موضعي.</li><li>تغير ملوحة التربة قرب النقاطات.</li><li>استهلاك الماء لكل وحدة إنتاج عبر الموسم.</li></ul>`],
+["🍃","أمراض النباتات","أعراض الأمراض الفطرية والبكتيرية والفيروسية",`
+<p>الأعراض النباتية قد تنتج عن مسبب مرضي أو آفة أو نقص غذائي أو ملوحة أو حرارة أو خلل في الري. لذلك يعد التشخيص التفريقي مهماً قبل أي إجراء.</p>
+<h3>خطوات الفحص الأولي</h3><ol><li>حدد الجزء المصاب: الجذور أو الساق أو الأوراق أو الأزهار أو الثمار.</li><li>سجل بداية الأعراض وسرعة انتشارها وتوزيعها في الحقل.</li><li>افحص النباتات السليمة والمصابة للمقارنة.</li><li>راجع عمليات الري والتسميد والرش والطقس خلال الفترة السابقة.</li><li>التقط صوراً واضحة للنبات كاملاً وللأعراض من قرب، مع توثيق المحصول والصنف.</li></ol>
+<h3>مجموعات المسببات</h3><ul><li><b>الفطرية:</b> قد تظهر كبقع أو أعفان أو نموات فطرية، لكن شكل العرض لا يؤكد المسبب.</li><li><b>البكتيرية:</b> قد تسبب تبقعات أو ذبولاً أو تقرحات وإفرازات في بعض الحالات.</li><li><b>الفيروسية:</b> قد ترتبط بتبرقش أو تشوه أو تقزم، وقد تنقلها حشرات.</li></ul>
+<h3>الوقاية والإدارة</h3><ul><li>استخدم شتلات سليمة ومصدر إكثار موثوقاً.</li><li>حسّن الصرف والتهوية وتجنب بلل الأوراق غير الضروري.</li><li>نظف الأدوات وأزل المخلفات المصابة بطريقة مناسبة.</li><li>أكد الحالات المهمة بمختبر تشخيص نباتي.</li><li>استخدم أي منتج وقاية نباتية فقط إذا كان مسجلاً للمحصول والمسبب محلياً، مع الالتزام بالملصق وفترة ما قبل الحصاد.</li></ul>`],
+["🐛","الحشرات والآفات","الرصد والإدارة المتكاملة للآفات",`
+<p>الإدارة المتكاملة للآفات (IPM) تبدأ بالوقاية والرصد والتعرف الصحيح على الآفة، ثم اختيار الإجراء المناسب وفق مستوى الضرر والظروف الاقتصادية والبيئية.</p>
+<h3>برنامج رصد منتظم</h3><ul><li>حدد نقاط فحص ثابتة موزعة على الحقل.</li><li>افحص السطحين العلوي والسفلي للأوراق والنموات الحديثة والثمار.</li><li>سجل نوع الآفة وأعدادها والضرر وتاريخ الفحص.</li><li>استخدم المصائد الملائمة للرصد ودوّن أعدادها ومواقعها.</li><li>راقب الأعداء الحيوية ولا تتخذ الرش إجراءً تلقائياً.</li></ul>
+<h3>وسائل الإدارة</h3><ul><li><b>زراعية:</b> دورة زراعية مناسبة، إزالة مصادر العدوى، إدارة الأعشاب، واختيار أصناف ملائمة.</li><li><b>ميكانيكية:</b> شبك وقائي أو إزالة أجزاء مصابة عند ملاءمة ذلك.</li><li><b>حيوية:</b> المحافظة على الأعداء الحيوية أو الاستفادة من حلول معتمدة.</li><li><b>كيميائية:</b> لا تُستخدم إلا عند الحاجة وبمنتج مسجل للمحصول والآفة في المملكة، ووفق الملصق الرسمي وفترة ما قبل الحصاد ومعدات الوقاية.</li></ul>
+<h3>سجل المكافحة</h3><p>سجل التشخيص، والمنتج التجاري والمادة الفعالة عند الاستخدام النظامي، ورقم التسجيل، والتاريخ، والقطعة، وسبب المعاملة، والنتيجة، وفترة ما قبل الحصاد. لا تخلط المنتجات إلا إذا أجاز الملصق ذلك.</p>`],
+["🧪","الأسمدة والتغذية","العناصر الغذائية وقراءة ملصق السماد",`
+<p>التغذية النباتية المتوازنة تعني توفير العناصر الضرورية بكميات وتوقيتات مناسبة. الزيادة ليست ضماناً لزيادة الإنتاج، وقد تسبب ملوحة أو اختلالاً غذائياً أو فاقداً بيئياً.</p>
+<h3>العناصر الأساسية</h3><ul><li><b>النيتروجين (N):</b> يرتبط بالنمو الخضري وتكوين البروتينات.</li><li><b>الفوسفور (P):</b> يدخل في نقل الطاقة وتكوين الجذور والتكاثر.</li><li><b>البوتاسيوم (K):</b> يشارك في تنظيم الماء وتنشيط الإنزيمات وجودة المحصول.</li><li><b>العناصر الثانوية:</b> الكالسيوم والمغنيسيوم والكبريت.</li><li><b>العناصر الصغرى:</b> الحديد والزنك والمنغنيز والنحاس والبورون والموليبدينوم وغيرها.</li></ul>
+<h3>قراءة ملصق N-P-K</h3><p>توضح الأرقام النسب المعلنة للعناصر وفق نظام الملصق. تحقق من صيغة التعبير والوحدات ومصدر العنصر وتعليمات التخزين والذوبان والتوافق. لا تقارن منتجين اعتماداً على الاسم التجاري وحده.</p>
+<h3>بناء برنامج تسميد مسؤول</h3><ol><li>ابدأ بتحليل التربة ومياه الري، وتحليل الأنسجة عند الحاجة.</li><li>حدد المحصول والصنف والمرحلة الإنتاجية والهدف الواقعي.</li><li>استند إلى توصية محلية موثوقة ومختص زراعي.</li><li>وزع الإضافات وفق مراحل الطلب وتجنب التركيزات غير الموصى بها.</li><li>راقب استجابة النبات والملوحة وجودة المياه وسجل كل إضافة.</li></ol>
+<h3>تشخيص نقص العناصر</h3><p>قد تتشابه أعراض نقص العناصر مع أضرار الجذور أو الملوحة أو اختلال الري. استخدم الأعراض كإشارة للفحص، ولا تعتمد عليها وحدها لتحديد جرعة السماد.</p>`],
+["🔬","المختبر الزراعي","أخذ العينات والفحوص المخبرية",`
+<p>تساعد المختبرات على قياس خصائص التربة والمياه والأنسجة النباتية وتشخيص بعض مسببات الأمراض. وتبدأ موثوقية النتيجة من اختيار الفحص وأخذ العينة وحفظها بصورة صحيحة.</p>
+<h3>قبل إرسال العينة</h3><ul><li>اسأل المختبر عن نوع العينة والكمية والعبوة وطريقة الحفظ والنقل.</li><li>حدد السؤال المطلوب: ملوحة، عناصر، قوام، جودة مياه، أو تشخيص مرضي.</li><li>دوّن الموقع والتاريخ والمحصول والصنف والجزء المأخوذ والأعراض.</li><li>افصل العينات ولا تخلط مواقع مختلفة غير متجانسة.</li></ul>
+<h3>فحوص شائعة</h3><ul><li>التربة: القوام، pH، EC، المادة العضوية، والعناصر وفق نوع التحليل.</li><li>المياه: EC وpH والأيونات ذات الصلة بخطر الملوحة والصودية والترسب.</li><li>الأنسجة: تركيز العناصر في الجزء النباتي والمرحلة المحددين من المختبر.</li><li>التشخيص المرضي: اختبارات مناسبة للمسبب المحتمل وفق المختبر.</li></ul>
+<p>فسّر التقرير مع ظروف الحقل والمحصول وطريقة التحليل؛ فقد تختلف وحدات وطرق المختبرات وحدود التفسير.</p>`],
+["🏡","البيوت المحمية","إدارة الحرارة والرطوبة والتهوية",`
+<p>تتيح البيوت المحمية إدارة البيئة بدرجة أكبر من الحقول المكشوفة، لكنها تتطلب مراقبة مستمرة للحرارة والرطوبة والتهوية والري والتغذية والنظافة.</p>
+<h3>المكونات والإدارة</h3><ul><li><b>الهيكل والغطاء:</b> افحص الثبات والتمزق ونفاذ الضوء وحالة الغطاء.</li><li><b>التهوية:</b> تحقق من كفاءة الفتحات والمراوح وتوزيع الهواء.</li><li><b>التبريد والتظليل:</b> شغّل الأنظمة وفق قياسات البيئة وإرشاد تصميم البيت.</li><li><b>الري والتسميد:</b> راقب انتظام النقاطات والصرف وجودة المحلول عند الزراعة دون تربة.</li><li><b>النظافة الحيوية:</b> افحص الشبك والأبواب ونظف المخلفات والأدوات.</li></ul>
+<h3>سجل يومي</h3><p>سجل الحرارة والرطوبة في أكثر من موضع ووقت، وحالة التهوية، والري، وملاحظات النبات والآفات. لا تعتمد قراءة حساس واحد غير معاير لتشغيل النظام كله.</p>
+<h3>علامات تستدعي الفحص</h3><ul><li>تكاثف مستمر أو رطوبة مرتفعة لفترات طويلة.</li><li>اختلاف واضح في نمو النباتات بين أطراف البيت ووسطه.</li><li>ذبول رغم رطوبة الوسط أو انسداد نقاطات.</li><li>ارتفاع حرارة غير متوقع أو تعطل مراوح التهوية.</li></ul>`],
+["🪴","الزراعة المنزلية","الأصص والشرفات والعناية بالنباتات",`
+<p>تنجح الزراعة المنزلية عندما يتوافق النبات مع الضوء المتاح وحجم الوعاء ووسط الزراعة وقدرة التصريف والوقت المتاح للعناية.</p>
+<h3>اختيار النبات والمكان</h3><ul><li>سجل عدد ساعات الضوء المباشر وغير المباشر في المكان.</li><li>اختر نباتاً يناسب الحرارة والضوء والمساحة.</li><li>راعِ حماية النباتات الحساسة من أشعة الظهيرة الحادة والرياح الجافة.</li></ul>
+<h3>الأوعية ووسط الزراعة</h3><ul><li>اختر وعاءً مناسب الحجم يحتوي فتحات تصريف.</li><li>استخدم وسطاً نظيفاً ومناسباً لنوع النبات، ولا تستخدم تربة ثقيلة في أصيص صغير دون تحسين الصرف.</li><li>لا تترك ماءً راكداً في الصحن أسفل الأصيص لفترات طويلة.</li></ul>
+<h3>الري والتغذية</h3><p>افحص رطوبة الوسط قبل الري، وعدّل التكرار حسب حجم الوعاء والطقس والنبات. لا تضف السماد إلى نبات مجهد دون معرفة السبب؛ فقد يكون الإجهاد من الجفاف أو التغريق أو الملوحة.</p>
+<h3>المتابعة</h3><p>افحص الأوراق والسيقان بانتظام، واعزل النبات المشتبه بإصابته عن بقية النباتات إلى حين التحقق. استخدم منتجات منزلية مسموحة وفق ملصقها وتعليمات السلامة.</p>`],
+["☀️","الطقس والمناخ","الحرارة والرطوبة والرياح والأمطار",`
+<p>تؤثر الظروف الجوية في التبخر والنتح والتلقيح والعقد وجودة الثمار وانتشار بعض الأمراض وكفاءة عمليات الرش والحصاد.</p>
+<h3>بيانات ينبغي متابعتها</h3><ul><li>الحرارة العظمى والصغرى وموجات الحر والبرد.</li><li>الرطوبة النسبية ونقطة الندى عند توفرها.</li><li>سرعة الرياح واتجاهها.</li><li>الأمطار واحتمالاتها وشدتها.</li><li>الإشعاع الشمسي أو مؤشرات التبخر والنتح عند توفرها.</li></ul>
+<h3>ربط الطقس بالقرار الزراعي</h3><ul><li>راجع الطقس قبل جدولة الري، مع الاستناد إلى رطوبة التربة.</li><li>راقب الحرارة خلال الإزهار والعقد للمحاصيل الحساسة.</li><li>افحص توقعات الرياح والأمطار قبل الأعمال الحقلية.</li><li>استخدم تنبيهات الأرصاد المحلية للاستعداد للظواهر الشديدة.</li></ul>
+<p>لا تنفذ رشاً أو معاملة في ظروف تخالف ملصق المنتج أو تعليمات السلامة.</p>`],
+["📋","إدارة مزرعتي","سجلات القطع والري والتكاليف والإنتاج",`
+<p>الإدارة الجيدة للمزرعة تعتمد على سجلات منتظمة تسمح بمقارنة الأداء بين القطع والمواسم، وتحديد مصادر الهدر وتحسين التخطيط.</p>
+<h3>ملف تعريف المزرعة</h3><ul><li>موقع المزرعة والقطع والمساحات ومصدر المياه.</li><li>نوع التربة ونتائج التحليل وتاريخ أخذ العينات.</li><li>نظام الري ومكوناته ومواعيد الصيانة.</li><li>المحاصيل والأصناف وتواريخ الزراعة والحصاد.</li></ul>
+<h3>السجلات التشغيلية</h3><ul><li>الري: التاريخ والمدة والكمية المقاسة إن توفرت.</li><li>التسميد: المنتج والتحليل والكمية المضافة والقطعة.</li><li>الرصد: الآفة أو العرض وعدد النباتات المفحوصة والنتيجة.</li><li>العمالة والآلات والصيانة والتكاليف.</li><li>الإنتاج: الكمية والجودة والفاقد والمبيعات.</li></ul>
+<h3>مؤشرات للمراجعة</h3><p>قارن استهلاك المياه لكل وحدة إنتاج، وتكلفة المدخلات، ونسبة الفاقد، والإنتاج القابل للتسويق بين المواسم مع مراعاة اختلاف الظروف. لا تستنتج سبباً من رقم منفرد دون مراجعة السياق.</p>
+<p>ميزة سجل المزرعة في هذه النسخة تحفظ الملاحظات محلياً في المتصفح فقط؛ لا يوجد حساب مستخدم أو تخزين سحابي.</p>`]
+];
+
+/* Theme Management */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  const btn=document.getElementById('themeBtn');
+  if(btn) btn.textContent=t==='dark'?'☀️ الوضع الفاتح':'🌙 الوضع الداكن';
+  try{localStorage.setItem('murshidTheme',t)}catch(e){}
+}
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+  applyTheme(cur);
+}
+(function(){
+  try{
+    const saved=localStorage.getItem('murshidTheme');
+    if(saved==='dark'||saved==='light') applyTheme(saved);
+  }catch(e){}
+})();
+
+/* Favorites & Sections */
+let favSections=[];
+try{favSections=JSON.parse(localStorage.getItem('murshidFavSections')||'[]');if(!Array.isArray(favSections))favSections=[]}catch(e){favSections=[]}
+let sectionFilter='all';
+let currentSectionIdx=-1;
+
+function updateFavCount(){
+  document.getElementById('favCount').textContent=favSections.length;
+}
+function setSectionFilter(mode){
+  sectionFilter=mode;
+  document.getElementById('filterAllSec').classList.toggle('active',mode==='all');
+  document.getElementById('filterFavSec').classList.toggle('active',mode==='fav');
+  filterCards();
+}
+function renderGrid(){
+  const grid=document.getElementById('grid');
+  grid.innerHTML='';
+  sections.forEach((s,i)=>{
+    const isFav=favSections.includes(i);
+    const c=document.createElement('article');
+    c.className='card';
+    c.tabIndex=0;
+    c.setAttribute('role','button');
+    c.setAttribute('aria-label','افتح قسم '+s[1]);
+    c.dataset.index=i;
+    c.dataset.search=(s[1]+' '+s[2]+' '+s[3].replace(/<[^>]*>/g,' ')).toLowerCase();
+    c.innerHTML=`<div><div class="card-head"><div class="emoji">${s[0]}</div>${isFav?'<span class="fav-tag">★ مفضلة</span>':''}</div><h3>${s[1]}</h3><p>${s[2]}</p></div><span class="open">افتح القسم ←</span>`;
+    c.addEventListener('click',()=>openSection(i));
+    c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSection(i)}});
+    grid.appendChild(c);
+  });
+  updateFavCount();
+  filterCards();
+}
+function openSection(i){
+  currentSectionIdx=i;
+  document.getElementById('sections').style.display='none';
+  document.getElementById('title').textContent=sections[i][0]+' '+sections[i][1];
+  const plain=sections[i][3].replace(/<[^>]*>/g,' ').trim();
+  const words=plain.split(/\s+/).length;
+  const mins=Math.max(1,Math.round(words/160));
+  document.getElementById('detailMeta').innerHTML=`<span>⏱️ وقت القراءة التقديري: ${mins} دقيقة</span><span>•</span><span>قسم ${i+1} من ${sections.length}</span>`;
+  document.getElementById('body').innerHTML=sections[i][3];
+  const isFav=favSections.includes(i);
+  document.getElementById('favToggleBtn').textContent=isFav?'★ محفوظ في المفضلة':'☆ حفظ في المفضلة';
+  const nav=document.getElementById('detailNav');
+  nav.innerHTML='';
+  const prevBtn=document.createElement('button');
+  prevBtn.type='button';prevBtn.className='btn-outline';
+  if(i>0){prevBtn.textContent='→ السابق: '+sections[i-1][1];prevBtn.onclick=()=>openSection(i-1)}
+  else{prevBtn.textContent='→ العودة للأقسام';prevBtn.onclick=goHome}
+  const nextBtn=document.createElement('button');
+  nextBtn.type='button';nextBtn.className='btn-outline';
+  if(i<sections.length-1){nextBtn.textContent='التالي: '+sections[i+1][1]+' ←';nextBtn.onclick=()=>openSection(i+1)}
+  else{nextBtn.textContent='العودة للأقسام ←';nextBtn.onclick=goHome}
+  nav.append(prevBtn,nextBtn);
+  document.getElementById('detail').classList.add('active');
+  document.getElementById('detail').scrollIntoView({behavior:'smooth'});
+}
+function toggleCurrentFav(){
+  if(currentSectionIdx<0) return;
+  const idx=favSections.indexOf(currentSectionIdx);
+  if(idx>=0) favSections.splice(idx,1);
+  else favSections.push(currentSectionIdx);
+  try{localStorage.setItem('murshidFavSections',JSON.stringify(favSections))}catch(e){}
+  const isFav=favSections.includes(currentSectionIdx);
+  document.getElementById('favToggleBtn').textContent=isFav?'★ محفوظ في المفضلة':'☆ حفظ في المفضلة';
+  renderGrid();
+}
+function goHome(){
+  document.getElementById('detail').classList.remove('active');
+  document.getElementById('sections').style.display='block';
+  document.getElementById('sections').scrollIntoView({behavior:'smooth'});
+}
+
+function normalizeArabic(value){
+  return String(value||'').toLowerCase().replace(/[ًٌٍَُِّْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').trim();
+}
+function filterCards(){
+  const raw=document.getElementById('q').value.trim();
+  const q=normalizeArabic(raw);
+  const results=document.getElementById('searchResults');
+  let visible=0;
+  document.querySelectorAll('.card').forEach(c=>{
+    const idx=Number(c.dataset.index);
+    const matchesSearch=!q||normalizeArabic(c.dataset.search+' '+c.innerText).includes(q);
+    const matchesFav=sectionFilter==='all'||favSections.includes(idx);
+    const ok=matchesSearch&&matchesFav;
+    c.style.display=ok?'flex':'none';
+    if(ok) visible++;
+  });
+  document.getElementById('empty').style.display=visible?'none':'block';
+  if(!q){results.classList.remove('active');results.innerHTML='';return}
+  const matches=[];
+  sections.forEach((s,i)=>{
+    if(normalizeArabic(s[1]+' '+s[2]+' '+s[3].replace(/<[^>]*>/g,' ')).includes(q))
+      matches.push({label:s[0]+' '+s[1],desc:s[2],action:`openSection(${i})`});
+  });
+  cropData.forEach(c=>{
+    if(normalizeArabic(c.join(' ')).includes(q))
+      matches.push({label:'🌾 '+c[0],desc:'من دليل المحاصيل — '+c[1],action:`showCropDetail('${c[0]}');document.getElementById('cropguide').scrollIntoView({behavior:'smooth'})`});
+  });
+  monthData.forEach((m,idx)=>{
+    if(normalizeArabic(m.join(' ')).includes(q))
+      matches.push({label:'🗓️ '+m[0],desc:'من التقويم الزراعي',action:`selectMonth(${idx});document.getElementById('calendar').scrollIntoView({behavior:'smooth'})`});
+  });
+  results.innerHTML=matches.length
+    ?`<b>نتائج البحث (${matches.length})</b>`+matches.slice(0,12).map(m=>`<a href="#" onclick="${m.action};return false"><b>${m.label}</b><small>${m.desc}</small></a>`).join('')
+    :'<b>لا توجد نتائج مطابقة في محتوى الموسوعة.</b><small>جرّب اسماً آخر أو كلمة أقصر.</small>';
+  results.classList.add('active');
+}
+document.getElementById('q').addEventListener('input',filterCards);
+document.getElementById('q').addEventListener('keydown',e=>{
+  if(e.key==='Enter') filterCards();
+  if(e.key==='Escape'){e.target.value='';filterCards()}
+});
+
+/* Calculators */
+function num(id){return Number(document.getElementById(id).value)}
+function calcWater(){
+  const a=num('area'),d=num('depth'),e=num('eff'),out=document.getElementById('waterResult');
+  if(!(a>0&&d>=0&&e>0&&e<=100)){out.textContent='تحقق من إدخال مساحة موجبة وعمق غير سالب وكفاءة بين 1 و100%.';return}
+  const net=a*d/1000,gross=net/(e/100);
+  out.textContent=`الاحتياج الصافي النظري: ${net.toLocaleString('ar-SA',{maximumFractionDigits:2})} م³. الكمية الإجمالية التقديرية بعد الكفاءة (${e}%): ${gross.toLocaleString('ar-SA',{maximumFractionDigits:2})} م³ (${Math.round(gross*1000).toLocaleString('ar-SA')} لتر).`;
+}
+function calcDrip(){
+  const count=num('dripCount'),rate=num('dripRate'),target=num('targetM3'),out=document.getElementById('dripResult');
+  if(!(count>=1&&rate>0)){out.textContent='أدخل عدداً موجباً للنقاطات ومعدل تصريف أكبر من صفر.';return}
+  const lph=count*rate,m3h=lph/1000,lpm=lph/60;
+  let txt=`التدفق الإجمالي للشبكة: ${m3h.toLocaleString('ar-SA',{maximumFractionDigits:2})} م³/ساعة (${Math.round(lpm).toLocaleString('ar-SA')} لتر/دقيقة).`;
+  if(target>0){
+    const mins=Math.round((target/m3h)*60);
+    const hrs=Math.floor(mins/60),rem=mins%60;
+    txt+=` الزمن التقديري لضخ ${target} م³: ${hrs>0?hrs+' ساعة و':''}${rem} دقيقة.`;
+  }
+  out.textContent=txt;
+}
+function calcFertilizer(){
+  const target=num('fertTargetKg'),pct=num('fertPct'),out=document.getElementById('fertResult');
+  if(!(target>0&&pct>0&&pct<=100)){out.textContent='أدخل كمية صافية موجبة ونسبة عنصر بين 0.1 و100%.';return}
+  const productKg=target/(pct/100);
+  out.textContent=`لتوفير ${target.toLocaleString('ar-SA',{maximumFractionDigits:2})} كجم من العنصر الصافي بسماد نسبته ${pct}%: تحتاج نحو ${productKg.toLocaleString('ar-SA',{maximumFractionDigits:2})} كجم من السماد التجاري.`;
+}
+function calcSalinity(){
+  const v=num('ecVal'),u=document.getElementById('ecUnit').value,out=document.getElementById('salinityResult');
+  if(!(v>=0&&document.getElementById('ecVal').value!=='')){out.textContent='أدخل قيمة ملوحة غير سالبة.';return}
+  let dsm=v;
+  if(u==='uscm') dsm=v/1000;
+  else if(u==='ppm') dsm=v/640;
+  const uscm=dsm*1000,ppm=dsm*640;
+  let level='منخفضة الملوحة نسبياً';
+  if(dsm>=0.7&&dsm<3) level='متوسطة الملوحة (تتطلب متابعة للمحاصيل الحساسة والغسيل المدروس)';
+  else if(dsm>=3) level='مرتفعة الملوحة (تستدعي استشارة مختص واختيار محاصيل متحملة وصرف جيد)';
+  out.textContent=`ECw ≈ ${dsm.toLocaleString('ar-SA',{maximumFractionDigits:2})} dS/m | ${Math.round(uscm).toLocaleString('ar-SA')} µS/cm | TDS ≈ ${Math.round(ppm).toLocaleString('ar-SA')} ppm — التقييم الاسترشادي: ${level}.`;
+}
+function calcArea(){
+  const a=num('sqm'),o=document.getElementById('areaResult');
+  if(!(a>0)){o.textContent='أدخل مساحة أكبر من صفر.';return}
+  o.textContent=`${(a/10000).toLocaleString('ar-SA',{maximumFractionDigits:4})} هكتار | ${(a/1000).toLocaleString('ar-SA',{maximumFractionDigits:3})} دونم متري | ${(a/4200.83).toLocaleString('ar-SA',{maximumFractionDigits:3})} فدان.`;
+}
+function calcDilution(){
+  const c1=num('c1'),v2=num('v2'),c2=num('c2'),o=document.getElementById('dilutionResult');
+  if(!(c1>0&&v2>0&&c2>=0&&c2<=c1)){o.textContent='أدخل تركيزاً أصلياً وحجماً نهائياً موجبين، وتركيزاً نهائياً بين صفر والأصلي.';return}
+  const v1=c2*v2/c1;
+  o.textContent=`الحجم الحسابي من المحلول الأصلي V1 = ${v1.toLocaleString('ar-SA',{maximumFractionDigits:4})} لتر (${(v1*1000).toLocaleString('ar-SA',{maximumFractionDigits:1})} مل)، ثم يُستكمل بالماء إلى ${v2} لتر وفق تعليمات السلامة.`;
+}
+function calcPlants(){
+  const a=num('plot'),r=num('rowspace'),p=num('plantspace'),m=num('marginPct'),o=document.getElementById('plantsResult');
+  if(!(a>0&&r>0&&p>0&&m>=0&&m<=50)){o.textContent='أدخل مساحة ومسافتين أكبر من صفر، ونسبة ممرات بين 0 و50%.';return}
+  const gross=a/(r*p),net=gross*(1-m/100);
+  o.textContent=`العدد النظري الكامل: ${Math.floor(gross).toLocaleString('ar-SA')} نبات. بعد خصم ${m}% للممرات والحواف: نحو ${Math.floor(net).toLocaleString('ar-SA')} نبات.`;
+}
+function calcYield(){
+  const w=num('harvestWeight'),a=num('harvestArea'),o=document.getElementById('yieldResult');
+  if(!(w>0&&a>0)){o.textContent='أدخل كمية حصاد ومساحة أكبر من صفر.';return}
+  const kgm=w/a,tonha=kgm*10,kgdunam=kgm*1000;
+  o.textContent=`الإنتاجية: ${kgm.toLocaleString('ar-SA',{maximumFractionDigits:3})} كجم/م² | ${Math.round(kgdunam).toLocaleString('ar-SA')} كجم/دونم | ${tonha.toLocaleString('ar-SA',{maximumFractionDigits:2})} طن/هكتار.`;
+}
+function saveCalcToNote(cat,title,resultId){
+  const txt=document.getElementById(resultId)?.textContent||'';
+  if(!txt||txt.includes('أدخل')||txt.includes('تحقق')){alert('احسب النتيجة أولاً قبل حفظها في السجل.');return}
+  const notes=getNotes();
+  notes.unshift({date:localDateValue(),cat,crop:title,text:txt});
+  if(storeNotes(notes)){renderNotes();alert('تم حفظ نتيجة الحساب في سجل المزرعة.')}
+}
+
+/* Field Triage Tool */
+let lastTriageText='';
+function buildTriageReport(){
+  const crop=document.getElementById('trCrop').value.trim()||'غير محدد';
+  const part=document.getElementById('trPart').value;
+  const pattern=document.getElementById('trPattern').value;
+  const irr=document.getElementById('trIrrigation').value;
+  const extra=document.getElementById('trNotes').value.trim()||'لا توجد ملاحظات إضافية';
+  let hint='يُنصح بتوثيق صور واضحة للجزء المصاب والنبات السليم ومقارنة قراءات الملوحة.';
+  if(pattern==='على طول خط ري'||irr.includes('جفاف')||irr.includes('تغريق')){
+    hint='نمط الانتشار أو حالة الرطوبة تشير بقوة لاحتمال وجود عامل مائي أو انسداد شبكة أو صرف؛ افحص النقاطات ورطوبة الجذور أولاً.';
+  }else if(pattern==='شامل ومتجانس'){
+    hint='الانتشار الشامل قد يرتبط بعامل مناخي (حرارة/صقيع)، ملوحة مياه/تربة، أو معاملة تسميد/رش حديثة.';
+  }else if(pattern==='بؤر أو بقع محددة'){
+    hint='البؤر المحددة تستدعي فحص الجذور والتربة موضعياً ومراقبة تطور الإصابة لاحتمال وجود مسبب مرضي أو آفة موضعية.';
+  }
+  lastTriageText=`[تقرير فحص ميداني - مرشد الزراعي]\n• المحصول/القطعة: ${crop}\n• الجزء المتأثر: ${part}\n• نمط الانتشار: ${pattern}\n• حالة الري: ${irr}\n• ملاحظات: ${extra}\n• التوصية الأولية: ${hint}`;
+  const box=document.getElementById('triageResult');
+  box.textContent=lastTriageText;
+  box.style.whiteSpace='pre-line';
+}
+function copyTriageReport(){
+  if(!lastTriageText) buildTriageReport();
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(lastTriageText).then(()=>{
+      const btn=document.getElementById('copyTriageBtn');
+      const old=btn.textContent;btn.textContent='✓ تم نسخ التقرير';
+      setTimeout(()=>btn.textContent=old,2000);
+    }).catch(()=>alert('تعذر النسخ التلقائي، يمكنك تحديد النص ونسخه يدوياً.'));
+  }else{
+    alert('النسخ التلقائي غير مدعوم في هذا المتصفح.');
+  }
+}
+function saveTriageToNotes(){
+  if(!lastTriageText) buildTriageReport();
+  const crop=document.getElementById('trCrop').value.trim()||'فحص ميداني';
+  const notes=getNotes();
+  notes.unshift({date:localDateValue(),cat:'وقاية وآفات',crop,text:lastTriageText.replace(/\n/g,' | ')});
+  if(storeNotes(notes)){renderNotes();alert('تم حفظ ملخص الفحص الميداني في سجل المزرعة.')}
+}
+
+/* Regional Calendar */
+const regionMeta={
+  'عام':{
+    note:'إرشادات عامة لمناخ المملكة؛ اختر نطاقك الجغرافي لتفاصيل أكثر ملاءمة لطبيعة منطقتك.',
+    summer:'مراقبة الإجهاد الحراري الشديد وكفاءة التبريد والتظليل والري.',
+    winter:'مراقبة الصقيع والبرودة الليلية في الداخل والمرتفعات.'
+  },
+  'الوسطى':{
+    note:'تتميز بصيف شديد الحرارة وجاف، وشتاء بارد قد يشهد صقيعاً في المناطق المفتوحة (الرياض، القصيم، سدير).',
+    summer:'ذروة حرارة وجفاف؛ التركيز على تقليل البخر وصيانة النقاطات وتظليل المحميات.',
+    winter:'مخاطر صقيع ليلي؛ حماية الشتلات الحساسة ومتابعة القمح والخضروات الشتوية.'
+  },
+  'الغربية':{
+    note:'تتنوع بين ساحل حار رطب (جدة، ينبع) ومرتفعات معتدلة باردة شتاءً (الطائف، الباحة المحاذية) وداخلية حارة (المدينة).',
+    summer:'رطوبة ساحلية ترفع احتمالات الأمراض الفطرية؛ في المرتفعات الجو ألطف للإنتاج الصيفي.',
+    winter:'شتاء معتدل على الساحل مناسب للخضروات المكشوفة، وبارد في المرتفعات.'
+  },
+  'الشرقية':{
+    note:'شتاء معتدل وصيف حار مرتفع الرطوبة ساحلياً، مع أهمية خاصة لإدارة الملوحة والصرف في الواحات (الأحساء، القطيف).',
+    summer:'ارتفاع الرطوبة والحرارة معاً يزيد إجهاد البيوت المحمية ومشكلات التكاثف.',
+    winter:'موسم نشط جداً للخضروات المكشوفة وتجهيز بساتين النخيل.'
+  },
+  'الشمالية':{
+    note:'شتاء بارد طويل نسبياً مع احتمالات صقيع، وصيف معتدل ليلاً مقارنة بالوسط (تبوك، الجوف، حائل).',
+    summer:'مناسبة لثمار المناطق المعتدلة (الزيتون، العنب، الفاكهة المتساقطة) مع ضبط الري.',
+    winter:'برودة عالية؛ احتياج ساعات برودة للأشجار المتساقطة وحذر من الصقيع الربيعي المتأخر.'
+  },
+  'الجنوبية':{
+    note:'تجمع بين مرتفعات باردة ممطرة صيفاً (عسير، الباحة) وسهول تهامة الدافئة الرطبة (جازان).',
+    summer:'أمطار موسمية في المرتفعات تتطلب تصريفاً ومراقبة أمراض الرطوبة، وحرارة عالية في السهول.',
+    winter:'شتاء دافئ ممتاز في تهامة وجازان للمحاصيل الاستوائية والخضار، وبارد في المرتفعات.'
+  }
+};
+
+const monthData=[
+['يناير','فترة باردة في مناطق كثيرة؛ راقب الصقيع محلياً، واحمِ الشتلات الحساسة، وتابع رطوبة التربة دون إفراط.','فحص شبكات الري، متابعة القمح والمحاصيل الشتوية، مراقبة الندى والصقيع.'],
+['فبراير','استمر في متابعة موجات البرد والرياح. جهّز الأرض والشتلات وفق المحصول والمنطقة، وافحص شبكات الري قبل الموسم.','تجهيز التربة وأخذ عينات التحليل، تقليم الأشجار المتساقطة في المناطق الباردة.'],
+['مارس','تزداد أهمية متابعة ارتفاع الحرارة تدريجياً. راقب احتياجات الري والآفات المبكرة، ولا تعتمد موعداً موحداً لكل المناطق.','بدء نشاط الآفات الماصة مع الدفء، معايرة النقاطات وزيادة وتيرة الرصد.'],
+['أبريل','قد ترتفع الحرارة في مناطق عديدة؛ راقب الإجهاد المائي وحرارة البيوت المحمية، واضبط التهوية وفق القياسات.','تعديل جدولة الري، فحص مراوح وخلايا التبريد، متابعة التزهير والعقد.'],
+['مايو','تزداد مخاطر الإجهاد الحراري في مناطق واسعة. راجع جدولة الري ورطوبة الجذور وتوقيت الأعمال الحقلية.','تجنب العمليات الحقلية والرش وقت الذروة الحرارية، مراقبة الإجهاد الملحي.'],
+['يونيو','فترة شديدة الحرارة في مناطق كثيرة؛ أعطِ أولوية لإدارة المياه والتهوية والتظليل المناسب، واتبع تنبيهات الأرصاد.','إدارة التظليل والتبريد، فحص انسداد النقاطات، تقليل الفاقد بالتبخر.'],
+['يوليو','استمر في مراقبة موجات الحر وكفاءة أنظمة الري والتبريد. افحص انسداد النقاطات وتجانس توزيع الماء.','مراقبة ملوحة منطقة الجذور، متابعة نضج التمور وحماية الثمار من الإجهاد.'],
+['أغسطس','الحرارة مرتفعة غالباً؛ خطط للموسم التالي، وافحص جودة المياه والتربة وصيانة أنظمة الري.','تحضير المشاتل الخريفية، تنظيف البيوت المحمية وتعقيمها، تحليل المياه والتربة.'],
+['سبتمبر','تبدأ الظروف بالاعتدال تدريجياً في بعض المناطق دون غيرها. جهز خطة الموسم بناءً على الطقس المحلي واحتياجات المحصول.','البدء التدريجي بالتجهيز للزراعات الخريفية في المناطق التي انكسرت حرارتها.'],
+['أكتوبر','قد تكون فترة مناسبة لبدء بعض الزراعات في مناطق محددة؛ تحقق من توصيات المحصول والصنف والمدينة.','شتل الخضروات المكشوفة في كثير من المناطق، متابعة الرصد المبكر للآفات.'],
+['نوفمبر','تابع برودة الليل في المناطق الداخلية والمرتفعة، وراقب الأمراض المرتبطة بالرطوبة والتهوية.','ضبط تهوية البيوت المحمية لتقليل التكاثف، متابعة تأسيس المحاصيل الشتوية.'],
+['ديسمبر','راقب الصقيع والبرد في المواقع المعرضة، وخطط للموسم القادم استناداً إلى سجلات المزرعة والتحاليل.','مراجعة سجلات الموسم وإنتاجية القطع، والاستعداد لحماية المزروعات من موجات البرد.']
+];
+
+let selectedMonthIdx=new Date().getMonth();
+function selectMonth(i){
+  selectedMonthIdx=i;
+  document.querySelectorAll('#months .pill').forEach((x,idx)=>x.classList.toggle('active',idx===i));
+  renderMonthInfo();
+}
+function renderMonthInfo(){
+  const reg=document.getElementById('regionSelect').value;
+  const rInfo=regionMeta[reg]||regionMeta['عام'];
+  document.getElementById('regionNotice').textContent=rInfo.note;
+  const m=monthData[selectedMonthIdx];
+  const isSummer=(selectedMonthIdx>=4&&selectedMonthIdx<=8);
+  const regTip=isSummer?rInfo.summer:rInfo.winter;
+  const box=document.getElementById('monthInfo');
+  box.innerHTML=`
+    <h3 style="margin:12px 0 6px;color:var(--g)">${m[0]} — ${reg==='عام'?'عموم المملكة':reg}</h3>
+    <div class="cal-grid">
+      <div class="cal-box"><b>🌤️ التوجيه الموسمي العام</b><p>${m[1]}</p></div>
+      <div class="cal-box"><b>📍 اعتبار النطاق الجغرافي</b><p>${regTip}</p></div>
+      <div class="cal-box"><b>🛠️ أبرز المهام للمتابعة</b><p>${m[2]}</p></div>
+    </div>
+  `;
+}
+(function initCalendar(){
+  const months=document.getElementById('months');
+  monthData.forEach((m,i)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='pill';
+    b.textContent=m[0];
+    b.onclick=()=>selectMonth(i);
+    months.appendChild(b);
+  });
+  document.getElementById('regionSelect').addEventListener('change',renderMonthInfo);
+  selectMonth(selectedMonthIdx);
+})();
+
+/* Expanded Crop Guide (14 crops) + Comparison */
+const cropData=[
+['النخيل والتمور','أشجار مثمرة','متحمل نسبياً','تختلف الخدمة باختلاف الصنف والمنطقة ومرحلة النخلة والطقس.','إدارة الري والصرف، متابعة الملوحة، نظافة المزرعة، ورصد سوسة النخيل الحمراء وفق الإرشاد المحلي.','التوقيت ومكافحة الآفات يحتاجان توصية رسمية محدثة.'],
+['الزيتون','أشجار مثمرة','متحمل نسبياً','ينجح في المناطق ذات الشتاء البارد نسبياً لتحقيق احتياجات البرودة (مثل الجوف وتبوك).','تنظيم الري دون تغريق، التقليم السنوي لفتح قلب الشجرة، ومراقبة ذبابة الزيتون.','مراقبة ملوحة التربة والتسميد المتوازن قبل الإزهار.'],
+['العنب','أشجار مثمرة','متوسط التحمل','يتأثر بالصقيع الربيعي المتأخر وحرارة النضج؛ يناسب عدة مناطق باختلاف الأصناف.','التربية والتقليم الشتوي، التهوية الجيدة للعناقيد، ومراقبة البياض الدقيقي.','تختلف الأصناف بين المائدة والتجفيف وملاءمتها للحرارة.'],
+['الرمان','أشجار مثمرة','متحمل نسبياً','يناسب المرتفعات والمناطق الداخلية المعتدلة مع حماية الثمار من لسعة الشمس.','انتظام الري لتقليل تشقق الثمار، التقليم، ومراقبة حفار الساق والمن.','تذبذب الري من أبرز أسباب تشقق الثمار.'],
+['المانجو','أشجار مثمرة','حساس للملوحة','تختلف ملاءمة المواقع بحسب الحرارة والرياح والملوحة والصنف (تنجح في جازان والسواحل الدافئة).','تقييم الموقع والمياه، تقليم مدروس، إدارة التزهير والعقد، ورصد ذبابة الفاكهة.','تجنب التوصيات العامة دون معرفة الموقع والصنف.'],
+['الحمضيات','أشجار مثمرة','حساس للملوحة','حساسة للصقيع الشديد والرياح الجافة وارتفاع الملوحة؛ تتنوع بين الليمون والبرتقال واليوسفي.','تحليل ملوحة المياه، توازن العناصر الصغرى (الحديد والزنك)، ورصد صانعات الأنفاق.','اختيار الأصل المناسب للتربة والملوحة عامل حاسم.'],
+['الطماطم','خضروات','متوسط التحمل','حساسة لدرجات الحرارة الشديدة خلال التزهير والعقد؛ تختلف الإدارة بين المكشوف والمحمية.','شتلات سليمة، تهوية جيدة، انتظام الري لتجنب عفن الطرف الزهري، ورصد الذبابة البيضاء والتوتا أبسولوتا.','لا تعتمد موعداً أو برنامج تسميد موحداً.'],
+['الخيار','خضروات','حساس للملوحة','يتأثر بالإجهاد الحراري والرطوبة والتهوية، ويزرع غالباً في البيوت المحمية.','إدارة التسلق والتهوية والري المنتظم، ومراقبة البياض الزغبي والدقيقي والعناكب.','تختلف التوصيات بين الزراعة المكشوفة والمحمية.'],
+['البطاطس','خضروات','متوسط التحمل','تتطلب إدارة مناسبة لحرارة التربة وجودة التقاوي والصرف.','تقاوي معتمدة، تربة جيدة الصرف، الترديم المناسب، ومتابعة الندوة المبكرة والمتأخرة.','توقيت الزراعة والصنف يؤثران كثيراً في النتيجة.'],
+['البصل','خضروات','حساس للملوحة','تختلف استجابة الأصناف لطول النهار والحرارة ومرحلة تكوين الأبصال.','اختيار صنف مناسب، مكافحة الأعشاب مبكراً، وضبط إيقاف الري قرب النضج.','اختيار الصنف المحلي عامل أساسي لنجاح التبصيل.'],
+['الكوسة','خضروات','متوسط التحمل','سريعة النمو؛ تتأثر بالحرارة الشديدة ونقص التلقيح في البيوت المحمية.','حصاد منتظم، تهوية مناسبة، ومراقبة البياض الدقيقي والفيروسات المنقولة بالحشرات.','الحفاظ على التلقيح الجيد يرفع نسبة العقد.'],
+['البطيخ (الحبحب)','خضروات','متوسط التحمل','يفضل الأجواء الدافئة المشمسة مع حساسية للتغريق وسوء الصرف.','تباعد مناسب، ري منتظم قبل النضج ثم تقليله تدريجياً، ومراقبة المن والبياض.','اختلاف القوام والصرف يؤثر مباشرة في جودة الحلاوة.'],
+['القمح','محاصيل حقلية','متحمل نسبياً','يتأثر موعد الزراعة والإنبات بدرجة الحرارة وطول الموسم وتوفر المياه.','اختيار صنف موصى به، تجهيز مهد البذرة، معايرة البذارة، ومتابعة الري والتغذية.','تحقق من الأصناف والمواعيد والضوابط المعتمدة في منطقتك.'],
+['الأعلاف (البرسيم وغيرها)','محاصيل حقلية','متوسط إلى متحمل','تختلف الاحتياجات المائية والاقتصادية بشدة بحسب نوع العلف ودورات الحش.','قياس إنتاجية الماء، اختيار النوع المناسب، ومراجعة الجدوى وتوفر المياه.','تحقق من الأنظمة والضوابط المحلية الخاصة بزراعة الأعلاف.']
+];
+
+let activeCrop='الكل';
+function initCropFilters(){
+  const filters=document.getElementById('cropFilters');
+  ['الكل','أشجار مثمرة','خضروات','محاصيل حقلية'].forEach(x=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='pill'+(x==='الكل'?' active':'');
+    b.textContent=x;
+    b.onclick=()=>{
+      activeCrop=x;
+      document.querySelectorAll('#cropFilters .pill').forEach(z=>z.classList.remove('active'));
+      b.classList.add('active');
+      renderCrops();
+    };
+    filters.appendChild(b);
+  });
+  const selA=document.getElementById('cmpCropA'),selB=document.getElementById('cmpCropB');
+  cropData.forEach((c,idx)=>{
+    selA.add(new Option(c[0],idx));
+    selB.add(new Option(c[0],idx));
+  });
+  selA.value=0;selB.value=6;
+  renderComparison();
+}
+function salinityBadge(level){
+  if(level.includes('متحمل')) return `<span class="badge badge-green">${level}</span>`;
+  if(level.includes('متوسط')) return `<span class="badge badge-gold">${level}</span>`;
+  return `<span class="badge badge-red">${level}</span>`;
+}
+function showCropDetail(name){
+  const c=cropData.find(x=>x[0]===name);
+  if(!c) return;
+  const box=document.getElementById('cropDetail');
+  box.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <strong style="font-size:16px">🌾 بطاقة محصول: ${c[0]}</strong>
+      ${salinityBadge(c[2])}
+    </div>
+    <div class="crop-card-grid">
+      <div class="crop-card-item"><b>🌤️ الاعتبارات المناخية</b>${c[3]}</div>
+      <div class="crop-card-item"><b>🛠️ نقاط الإدارة والوقاية</b>${c[4]}</div>
+      <div class="crop-card-item"><b>📂 التصنيف وتحمل الملوحة</b>${c[1]} — ${c[2]}</div>
+      <div class="crop-card-item"><b>⚠️ تنبيه إرشادي</b>${c[5]}</div>
+    </div>
+  `;
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function renderCrops(){
+  const rows=document.getElementById('cropRows');
+  const q=normalizeArabic(document.getElementById('cropSearch')?.value||'');
+  const salF=document.getElementById('salinityFilter')?.value||'الكل';
+  rows.innerHTML='';
+  const filtered=cropData.filter(c=>{
+    const okCat=activeCrop==='الكل'||c[1]===activeCrop;
+    const okSal=salF==='الكل'||c[2].includes(salF);
+    const okQ=!q||normalizeArabic(c.join(' ')).includes(q);
+    return okCat&&okSal&&okQ;
+  });
+  if(!filtered.length){
+    const tr=document.createElement('tr');
+    const td=document.createElement('td');td.colSpan=5;td.style.textAlign='center';td.textContent='لا توجد محاصيل تطابق معايير التصفية.';
+    tr.appendChild(td);rows.appendChild(tr);return;
+  }
+  filtered.forEach(c=>{
+    const tr=document.createElement('tr');
+    const tdName=document.createElement('td');
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='crop-name';btn.textContent=c[0];
+    btn.onclick=()=>showCropDetail(c[0]);
+    tdName.appendChild(btn);
+
+    const tdCat=document.createElement('td');tdCat.textContent=c[1];
+    const tdSal=document.createElement('td');tdSal.innerHTML=salinityBadge(c[2]);
+    const tdClim=document.createElement('td');tdClim.textContent=c[3];
+    const tdMgmt=document.createElement('td');tdMgmt.textContent=c[4];
+
+    tr.append(tdName,tdCat,tdSal,tdClim,tdMgmt);
+    rows.appendChild(tr);
+  });
+}
+function renderComparison(){
+  const a=cropData[Number(document.getElementById('cmpCropA').value)||0];
+  const b=cropData[Number(document.getElementById('cmpCropB').value)||0];
+  if(!a||!b) return;
+  document.getElementById('cropCompareResult').innerHTML=`
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>المعيار</th><th>${a[0]}</th><th>${b[0]}</th></tr></thead>
+        <tbody>
+          <tr><td><b>التصنيف</b></td><td>${a[1]}</td><td>${b[1]}</td></tr>
+          <tr><td><b>تحمل الملوحة</b></td><td>${salinityBadge(a[2])}</td><td>${salinityBadge(b[2])}</td></tr>
+          <tr><td><b>المناخ</b></td><td>${a[3]}</td><td>${b[3]}</td></tr>
+          <tr><td><b>الإدارة والوقاية</b></td><td>${a[4]}</td><td>${b[4]}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* Farm Notes + Analytics */
+function localDateValue(){const d=new Date(),offset=d.getTimezoneOffset();return new Date(d.getTime()-offset*60000).toISOString().slice(0,10)}
+document.getElementById('noteDate').value=localDateValue();
+function getNotes(){try{const v=JSON.parse(localStorage.getItem('murshidFarmNotes')||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+function storeNotes(a){try{localStorage.setItem('murshidFarmNotes',JSON.stringify(a));return true}catch(e){alert('تعذر الحفظ. قد تكون مساحة التخزين ممتلئة أو غير متاحة.');return false}}
+
+function renderNotesAnalytics(a){
+  const box=document.getElementById('notesAnalytics');
+  if(!a.length){box.innerHTML='';return}
+  const cats=['ري','تسميد','وقاية وآفات','حصاد','صيانة','ملاحظة عامة'];
+  const counts={};cats.forEach(c=>counts[c]=0);
+  a.forEach(n=>{const c=n.cat||'ملاحظة عامة';counts[c]=(counts[c]||0)+1});
+  const max=Math.max(1,...Object.values(counts));
+  const bars=cats.filter(c=>counts[c]>0).map(c=>{
+    const pct=Math.round((counts[c]/max)*100);
+    return `<div class="bar-row"><span>${c}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><b>${counts[c]}</b></div>`;
+  }).join('');
+  box.innerHTML=`<div class="cal-box"><b>📊 توزيع العمليات المسجلة</b><div class="chart-bars">${bars}</div></div>`;
+}
+
+function saveNote(){
+  const date=document.getElementById('noteDate').value;
+  const cat=document.getElementById('noteCat').value||'ملاحظة عامة';
+  const crop=document.getElementById('noteCrop').value.trim();
+  const text=document.getElementById('noteText').value.trim();
+  const editIdx=Number(document.getElementById('editIndex').value);
+  if(!date||!text){alert('أدخل التاريخ ونص الملاحظة على الأقل.');return}
+  const a=getNotes();
+  if(editIdx>=0&&editIdx<a.length){
+    a[editIdx]={date,cat,crop,text};
+  }else{
+    a.unshift({date,cat,crop,text});
+  }
+  if(storeNotes(a)){cancelEdit();renderNotes()}
+}
+function editNote(idx){
+  const a=getNotes();
+  const n=a[idx];
+  if(!n) return;
+  document.getElementById('editIndex').value=idx;
+  document.getElementById('noteDate').value=n.date||localDateValue();
+  document.getElementById('noteCat').value=n.cat||'ملاحظة عامة';
+  document.getElementById('noteCrop').value=n.crop||'';
+  document.getElementById('noteText').value=n.text||'';
+  document.getElementById('saveNoteBtn').textContent='تحديث الملاحظة';
+  document.getElementById('cancelEditBtn').style.display='inline-block';
+  document.getElementById('farmnotes').scrollIntoView({behavior:'smooth'});
+}
+function cancelEdit(){
+  document.getElementById('editIndex').value=-1;
+  document.getElementById('noteText').value='';
+  document.getElementById('noteCrop').value='';
+  document.getElementById('noteDate').value=localDateValue();
+  document.getElementById('saveNoteBtn').textContent='حفظ الملاحظة';
+  document.getElementById('cancelEditBtn').style.display='none';
+}
+function renderNotes(){
+  const box=document.getElementById('notesList');
+  const a=getNotes();
+  const q=normalizeArabic(document.getElementById('notesSearch')?.value||'');
+  const catF=document.getElementById('notesCatFilter')?.value||'الكل';
+  const curMonthPrefix=localDateValue().slice(0,7);
+  const monthCount=a.filter(n=>(n.date||'').startsWith(curMonthPrefix)).length;
+  document.getElementById('notesStats').textContent=`الإجمالي: ${a.length} | هذا الشهر: ${monthCount}`;
+  renderNotesAnalytics(a);
+
+  box.innerHTML='';
+  const filtered=a.map((n,i)=>({...n,_index:i})).filter(n=>{
+    const c=n.cat||'ملاحظة عامة';
+    const okCat=(catF==='الكل'||c===catF);
+    const okQ=!q||normalizeArabic([n.date,c,n.crop,n.text].join(' ')).includes(q);
+    return okCat&&okQ;
+  });
+  if(!filtered.length){
+    const p=document.createElement('p');p.className='hint';
+    p.textContent=a.length?'لا توجد ملاحظات تطابق البحث أو التصفية.':'لا توجد ملاحظات محفوظة حالياً.';
+    box.appendChild(p);return;
+  }
+  filtered.forEach(n=>{
+    const d=document.createElement('div');d.className='note-card';
+    const head=document.createElement('div');head.className='note-head';
+    const title=document.createElement('div');
+    const b=document.createElement('b');b.textContent=(n.date||'')+' — '+(n.crop||'ملاحظة عامة');
+    const badge=document.createElement('span');badge.className='badge badge-green';badge.style.marginRight='8px';badge.textContent=n.cat||'ملاحظة عامة';
+    title.append(b,badge);
+
+    const btns=document.createElement('div');btns.style.display='flex';btns.style.gap='6px';
+    const ed=document.createElement('button');ed.type='button';ed.className='back';ed.textContent='تعديل';ed.onclick=()=>editNote(n._index);
+    const del=document.createElement('button');del.type='button';del.className='btn-danger';del.style.padding='6px 10px';del.textContent='حذف';
+    del.onclick=()=>{const z=getNotes();z.splice(n._index,1);if(storeNotes(z))renderNotes()};
+    btns.append(ed,del);
+    head.append(title,btns);
+
+    const p=document.createElement('p');p.style.margin='4px 0 0';p.textContent=n.text;
+    d.append(head,p);
+    box.appendChild(d);
+  });
+}
+function exportNotesCSV(){
+  const a=getNotes();if(!a.length){alert('لا توجد ملاحظات لتصديرها.');return}
+  const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv=['التاريخ,نوع العملية,المحصول أو القطعة,الملاحظة',...a.map(n=>[n.date,n.cat||'ملاحظة عامة',n.crop,n.text].map(quote).join(','))].join('\r\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='murshid-farm-notes.csv';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function importNotes(event){
+  const file=event.target.files?.[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(String(reader.result));
+      if(!Array.isArray(data)||data.some(n=>!n||typeof n!=='object'||typeof n.text!=='string'||typeof n.date!=='string'))throw new Error('invalid');
+      if(!confirm('سيتم دمج '+data.length+' ملاحظة مع السجل الحالي. هل تريد المتابعة؟'))return;
+      const merged=[...data.map(n=>({date:n.date,cat:String(n.cat||'ملاحظة عامة'),crop:String(n.crop||''),text:n.text})),...getNotes()];
+      if(storeNotes(merged)){renderNotes();alert('تم استيراد النسخة الاحتياطية ودمجها محلياً.')}
+    }catch(e){alert('تعذر استيراد الملف. تأكد أنه نسخة JSON صادرة من مرشد الزراعي ولم يتم تعديل بنيتها.')}
+    finally{event.target.value=''}
+  };
+  reader.readAsText(file,'utf-8');
+}
+function clearNotes(){
+  if(confirm('هل تريد حذف جميع الملاحظات المحفوظة على هذا الجهاز؟')){
+    try{localStorage.removeItem('murshidFarmNotes');cancelEdit();renderNotes()}catch(e){alert('تعذر الوصول إلى التخزين المحلي.')}
+  }
+}
+function exportNotes(){
+  const a=getNotes();if(!a.length){alert('لا توجد ملاحظات لتصديرها.');return}
+  const blob=new Blob(['\ufeff'+JSON.stringify(a,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='murshid-farm-notes.json';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
+}
+
+/* Scroll to top button */
+window.addEventListener('scroll',()=>{
+  const btn=document.getElementById('topBtn');
+  if(btn) btn.classList.toggle('show',window.scrollY>450);
+});
+
+/* Init */
+renderGrid();
+initCropFilters();
+renderCrops();
+renderNotes();
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
