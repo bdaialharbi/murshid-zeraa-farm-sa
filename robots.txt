@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bdaialharbi.github.io/murshid-zeraa-farm-sa/sitemap.xml
